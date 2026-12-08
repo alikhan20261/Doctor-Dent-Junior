@@ -110,6 +110,8 @@
       "kz": "Барлық дәрігерлер"
     },
     "collage": {
+      "photoMain": "/images/uploads/dentist 2.webp",
+      "photoRoom": "/images/uploads/dentist 2.png",
       "photoGirl": "/images/uploads/dentist 1.jpg",
       "noteTitle": {
         "ru": "С 2 лет",
