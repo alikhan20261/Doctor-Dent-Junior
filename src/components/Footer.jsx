@@ -44,14 +44,36 @@ export default function Footer({ navigate }) {
             <a href={waLink(quickMessage(lang))} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
               <Icon name="whatsapp" size={18} />
             </a>
-            <a
-              href={CLINIC.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-            >
-              <Icon name="instagram" size={18} />
-            </a>
+            {CLINIC.instagramUrl ? (
+              <a
+                href={CLINIC.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
+                <Icon name="instagram" size={18} />
+              </a>
+            ) : null}
+            {CLINIC.telegramUrl ? (
+              <a
+                href={CLINIC.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Telegram"
+              >
+                <Icon name="telegram" size={18} />
+              </a>
+            ) : null}
+            {CLINIC.tiktokUrl ? (
+              <a
+                href={CLINIC.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+              >
+                <Icon name="tiktok" size={18} />
+              </a>
+            ) : null}
             <a href={CLINIC.mapUrl} target="_blank" rel="noopener noreferrer" aria-label="2GIS">
               <Icon name="pin" size={18} />
             </a>
@@ -98,12 +120,30 @@ export default function Footer({ navigate }) {
                 {CLINIC.whatsapp}
               </a>
             </li>
-            <li>
-              <Icon name="instagram" size={17} />
-              <a href={CLINIC.instagramUrl} target="_blank" rel="noopener noreferrer">
-                @{CLINIC.instagram}
-              </a>
-            </li>
+            {CLINIC.instagramUrl ? (
+              <li>
+                <Icon name="instagram" size={17} />
+                <a href={CLINIC.instagramUrl} target="_blank" rel="noopener noreferrer">
+                  @{CLINIC.instagram}
+                </a>
+              </li>
+            ) : null}
+            {CLINIC.telegramUrl ? (
+              <li>
+                <Icon name="telegram" size={17} />
+                <a href={CLINIC.telegramUrl} target="_blank" rel="noopener noreferrer">
+                  Telegram
+                </a>
+              </li>
+            ) : null}
+            {CLINIC.tiktokUrl ? (
+              <li>
+                <Icon name="tiktok" size={17} />
+                <a href={CLINIC.tiktokUrl} target="_blank" rel="noopener noreferrer">
+                  TikTok
+                </a>
+              </li>
+            ) : null}
           </ul>
         </div>
       </div>

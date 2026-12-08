@@ -28,6 +28,18 @@ export function Icon({ name, size = 20, className = "" }) {
         <circle cx="17" cy="7" r="0.8" fill="currentColor" stroke="none" />
       </>
     ),
+    telegram: (
+      <>
+        <path d="M21 4.2L3.2 11.1l5.6 2 2.2 6.2 3-3.9 4.6 3.1L21 4.2Z" />
+        <path d="M8.8 13.1L21 4.2" />
+      </>
+    ),
+    tiktok: (
+      <>
+        <path d="M14 4v9.6a3.6 3.6 0 1 1-3.1-3.55" />
+        <path d="M14 4c.5 2.4 2.1 3.9 4.6 4.1" />
+      </>
+    ),
     pin: (
       <>
         <path d="M12 21s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10Z" />

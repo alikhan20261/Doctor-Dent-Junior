@@ -1,6 +1,6 @@
 import CopyField from "../components/CopyField.jsx";
 import { Icon } from "../components/Icons.jsx";
-import { ADDRESS, CLINIC, FACILITIES, HOURS, LANDMARKS } from "../data/clinic.js";
+import { CLINIC, FACILITIES, HOURS, LANDMARKS, MAIN_BRANCH } from "../data/clinic.js";
 import { tr, useLang, useT } from "../i18n.js";
 import { quickMessage, waLink } from "../lib/booking.js";
 
@@ -25,18 +25,18 @@ export default function Contacts({ navigate }) {
             <div className="branch-head">
               <span className="branch-badge">
                 <Icon name="pin" size={16} />
-                {lang === "kz" ? "Есіл ауданы" : "Есильский район"}
+                {tr(MAIN_BRANCH.district, lang)}
               </span>
-              <h2>{c.branchTitle}</h2>
-              <p className="branch-sub">{lang === "kz" ? "1 қабат, кіреберіс көшеден" : "1 этаж, вход с улицы"}</p>
+              <h2>{tr(MAIN_BRANCH.title, lang)}</h2>
+              <p className="branch-sub">{tr(MAIN_BRANCH.floorNote, lang)}</p>
             </div>
 
             <div className="branch-fields">
-              <CopyField label={c.address} value={tr(ADDRESS, lang)} icon="copy" />
+              <CopyField label={c.address} value={tr(MAIN_BRANCH.address, lang)} icon="copy" />
               <CopyField
                 label={c.phone}
-                value={CLINIC.phonePrimary}
-                href={`tel:${CLINIC.phonePrimaryRaw}`}
+                value={MAIN_BRANCH.phone ?? CLINIC.phonePrimary}
+                href={`tel:${MAIN_BRANCH.phoneRaw ?? CLINIC.phonePrimaryRaw}`}
                 icon="phone"
               />
               <CopyField
@@ -55,11 +55,11 @@ export default function Contacts({ navigate }) {
             </div>
 
             <div className="branch-actions">
-              <a className="btn btn-primary" href={CLINIC.routeUrl} target="_blank" rel="noopener noreferrer">
+              <a className="btn btn-primary" href={MAIN_BRANCH.routeUrl} target="_blank" rel="noopener noreferrer">
                 <Icon name="route" size={18} />
                 {c.route}
               </a>
-              <a className="btn btn-outline" href={CLINIC.mapUrl} target="_blank" rel="noopener noreferrer">
+              <a className="btn btn-outline" href={MAIN_BRANCH.mapUrl} target="_blank" rel="noopener noreferrer">
                 <Icon name="pin" size={17} />
                 {c.openMap}
               </a>
@@ -80,10 +80,10 @@ export default function Contacts({ navigate }) {
                 <Icon name="pin" size={22} />
                 <div>
                   <strong>{CLINIC.name}</strong>
-                  <span>{tr(ADDRESS, lang)}</span>
+                  <span>{tr(MAIN_BRANCH.address, lang)}</span>
                 </div>
               </div>
-              <a className="branch-map-link" href={CLINIC.routeUrl} target="_blank" rel="noopener noreferrer">
+              <a className="branch-map-link" href={MAIN_BRANCH.routeUrl} target="_blank" rel="noopener noreferrer">
                 {c.route}
                 <Icon name="arrow" size={15} />
               </a>
@@ -119,14 +119,50 @@ export default function Contacts({ navigate }) {
               <h2>{c.social}</h2>
               <a
                 className="social-row"
-                href={CLINIC.instagramUrl}
+                href={waLink(quickMessage(lang))}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Icon name="instagram" size={18} />
-                <span>@{CLINIC.instagram}</span>
+                <Icon name="whatsapp" size={18} />
+                <span>{CLINIC.whatsapp}</span>
                 <Icon name="arrow" size={15} />
               </a>
+              {CLINIC.instagramUrl ? (
+                <a
+                  className="social-row"
+                  href={CLINIC.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="instagram" size={18} />
+                  <span>@{CLINIC.instagram}</span>
+                  <Icon name="arrow" size={15} />
+                </a>
+              ) : null}
+              {CLINIC.telegramUrl ? (
+                <a
+                  className="social-row"
+                  href={CLINIC.telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="telegram" size={18} />
+                  <span>Telegram</span>
+                  <Icon name="arrow" size={15} />
+                </a>
+              ) : null}
+              {CLINIC.tiktokUrl ? (
+                <a
+                  className="social-row"
+                  href={CLINIC.tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="tiktok" size={18} />
+                  <span>TikTok</span>
+                  <Icon name="arrow" size={15} />
+                </a>
+              ) : null}
               <a className="social-row" href={`tel:${CLINIC.phoneSecondRaw}`}>
                 <Icon name="phone" size={18} />
                 <span>{CLINIC.phoneSecond}</span>
@@ -183,7 +219,7 @@ export default function Contacts({ navigate }) {
               </li>
               <li>
                 <Icon name="pin" size={18} />
-                {tr(ADDRESS, lang)}
+                {tr(MAIN_BRANCH.address, lang)}
               </li>
             </ul>
           </div>

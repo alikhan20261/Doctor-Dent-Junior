@@ -58,11 +58,11 @@ export default function Home({ navigate }) {
           </div>
           <div>
             <Icon name="pin" size={18} />
-            <span>ул. Туркестан, 8 · «Олимп палас»</span>
+            <span>{h.stripAddress}</span>
           </div>
           <div>
             <Icon name="shield" size={18} />
-            <span>{lang === "kz" ? "Анестезиолог бақылауы" : "Наблюдение анестезиолога"}</span>
+            <span>{h.stripNote}</span>
           </div>
         </div>
       </section>
@@ -80,8 +80,8 @@ export default function Home({ navigate }) {
               <img src="/images/about-girl.jpg" alt="" width="1024" height="1024" loading="lazy" />
             </figure>
             <div className="collage-note">
-              <strong>{lang === "kz" ? "2 жастан" : "С 2 лет"}</strong>
-              <span>{lang === "kz" ? "қабылдаймыз" : "принимаем детей"}</span>
+              <strong>{h.collageAgeTitle}</strong>
+              <span>{h.collageAgeText}</span>
             </div>
           </div>
 
@@ -170,7 +170,13 @@ export default function Home({ navigate }) {
           <div className="doctor-cards">
             {doctors.map((doctor) => (
               <article className="doctor-card" key={doctor.id}>
-                <span className="avatar avatar-lg">{doctor.initials}</span>
+                <span className="avatar avatar-lg">
+                  {doctor.photo ? (
+                    <img src={doctor.photo} alt={doctor.name} loading="lazy" />
+                  ) : (
+                    doctor.initials
+                  )}
+                </span>
                 <h3>{doctor.name}</h3>
                 <p className="doctor-role">{tr(doctor.role, lang)}</p>
                 <p className="doctor-exp">{tr(doctor.experience, lang)}</p>
@@ -284,15 +290,15 @@ export default function Home({ navigate }) {
             <ul className="cta-list">
               <li>
                 <Icon name="calendar" size={18} />
-                {lang === "kz" ? "14 күнге дейін бос уақыт" : "Свободные окна на 14 дней вперёд"}
+                {h.ctaList1}
               </li>
               <li>
                 <Icon name="clock" size={18} />
-                {lang === "kz" ? "Әкімші 09:00–21:00 аралығында жауап береді" : "Администратор отвечает с 09:00 до 21:00"}
+                {h.ctaList2}
               </li>
               <li>
                 <Icon name="pin" size={18} />
-                {lang === "kz" ? "Түркістан, 8 — «Олимп палас», 1 қабат" : "Туркестан, 8 — «Олимп палас», 1 этаж"}
+                {h.ctaList3}
               </li>
             </ul>
           </div>

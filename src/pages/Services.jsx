@@ -49,6 +49,7 @@ export default function Services({ navigate, focus }) {
                       <Icon name="check" size={15} />
                       {lang === "kz" ? "Балаларға арналған" : "Для детей"}
                     </span>
+                    {tr(item.badge, lang) ? <span className="tag">{tr(item.badge, lang)}</span> : null}
                   </div>
                 </div>
                 <div className="service-row-side">

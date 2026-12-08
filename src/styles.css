@@ -314,6 +314,13 @@ main {
   flex: none;
 }
 
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
 .avatar-neutral {
   background: var(--sky-2);
   border: 1px dashed var(--sky-3);

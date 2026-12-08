@@ -23,7 +23,13 @@ export default function Doctors({ navigate }) {
             {DOCTORS.map((doctor) => (
               <article className="doctor-page-card" key={doctor.id}>
                 <div className="doctor-page-top">
-                  <span className="avatar avatar-xl">{doctor.initials}</span>
+                  <span className="avatar avatar-xl">
+                    {doctor.photo ? (
+                      <img src={doctor.photo} alt={doctor.name} loading="lazy" />
+                    ) : (
+                      doctor.initials
+                    )}
+                  </span>
                   <div>
                     <h2>{doctor.name}</h2>
                     <p className="doctor-role">{tr(doctor.role, lang)}</p>
