@@ -190,9 +190,375 @@ content:
           - { name: ru, label: Русский, type: string }
           - { name: kz, label: Казахский, type: string }
 
-  # ---------------------------------------------------- Контакты и тексты
+  # ------------------------------------------------------- Главная страница
+  - name: home
+    label: Главная страница
+    type: file
+    path: src/content/home.json
+    fields:
+      - name: hero
+        label: Первый экран (Hero)
+        type: object
+        fields:
+          - { name: image, label: Главное фото (врач с ребёнком), type: image }
+          - name: kicker
+            label: Надзаголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: title
+            label: Главный заголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - name: text
+            label: Подзаголовок / описание
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - name: bookButton
+            label: Кнопка «Записаться»
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: orCall
+            label: Подпись перед телефоном
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - { name: phone, label: Номер телефона на главном экране, type: string }
+          - { name: phoneRaw, label: "Телефон для ссылки tel:", type: string }
+          - name: stat
+            label: Плашка справа — цифра
+            type: object
+            fields:
+              - name: title
+                label: Заголовок
+                type: object
+                fields:
+                  - { name: ru, label: Русский, type: string }
+                  - { name: kz, label: Казахский, type: string }
+              - name: subtitle
+                label: Подпись
+                type: object
+                fields:
+                  - { name: ru, label: Русский, type: text }
+                  - { name: kz, label: Казахский, type: text }
+          - name: rating
+            label: Плашка рейтинга
+            type: object
+            fields:
+              - { name: value, label: Значение (например 4.9), type: string }
+              - name: text
+                label: Подпись
+                type: object
+                fields:
+                  - { name: ru, label: Русский, type: text }
+                  - { name: kz, label: Казахский, type: text }
+          - name: strip
+            label: Три мини-плашки под баннером
+            type: object
+            list: true
+            fields:
+              - name: icon
+                label: Иконка
+                type: select
+                options:
+                  values:
+                    - clock
+                    - pin
+                    - shield
+                    - calendar
+                    - star
+                    - tooth
+                    - moon
+                    - route
+              - name: text
+                label: Текст
+                type: object
+                fields:
+                  - { name: ru, label: Русский, type: string }
+                  - { name: kz, label: Казахский, type: string }
+
+      - name: about
+        label: Блок о клинике
+        type: object
+        fields:
+          - name: kicker
+            label: Надзаголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: title
+            label: Заголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - name: text1
+            label: Первый абзац
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - name: text2
+            label: Второй абзац
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - name: bullets
+            label: Пункты с галочками
+            type: object
+            list: true
+            fields:
+              - name: text
+                label: Текст пункта
+                type: object
+                fields:
+                  - { name: ru, label: Русский, type: string }
+                  - { name: kz, label: Казахский, type: string }
+          - name: primaryButton
+            label: Первая кнопка
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: secondaryButton
+            label: Вторая кнопка
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: collage
+            label: Коллаж с фотографиями
+            type: object
+            fields:
+              - { name: photoMain, label: Главное фото (врач с ребёнком), type: image }
+              - { name: photoRoom, label: Фото кабинета, type: image }
+              - { name: photoGirl, label: Фото девочки с щёткой, type: image }
+              - name: noteTitle
+                label: Синяя плашка — цифра
+                type: object
+                fields:
+                  - { name: ru, label: Русский, type: string }
+                  - { name: kz, label: Казахский, type: string }
+              - name: noteText
+                label: Синяя плашка — подпись
+                type: object
+                fields:
+                  - { name: ru, label: Русский, type: string }
+                  - { name: kz, label: Казахский, type: string }
+
+      - name: services
+        label: Секция услуг
+        type: object
+        fields:
+          - name: kicker
+            label: Надзаголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: title
+            label: Заголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - name: text
+            label: Подзаголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - name: button
+            label: Кнопка «Все услуги»
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: moreLabel
+            label: Ссылка «Подробнее» в карточке
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+
+      - name: doctors
+        label: Секция врачей
+        type: object
+        fields:
+          - name: kicker
+            label: Надзаголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: title
+            label: Заголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - name: text
+            label: Подзаголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - name: button
+            label: Кнопка «Все врачи»
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+
+      - name: why
+        label: Блок преимуществ
+        type: object
+        fields:
+          - name: kicker
+            label: Надзаголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: title
+            label: Заголовок секции
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - name: items
+            label: Карточки причин
+            type: object
+            list: true
+            fields:
+              - name: icon
+                label: Иконка
+                type: select
+                options:
+                  values:
+                    - moon
+                    - shield
+                    - clock
+                    - pin
+                    - calendar
+                    - tooth
+                    - star
+                    - user
+              - name: title
+                label: Заголовок карточки
+                type: object
+                fields:
+                  - { name: ru, label: Русский, type: string }
+                  - { name: kz, label: Казахский, type: string }
+              - name: text
+                label: Описание карточки
+                type: object
+                fields:
+                  - { name: ru, label: Русский, type: text }
+                  - { name: kz, label: Казахский, type: text }
+
+      - name: reviews
+        label: Секция отзывов
+        type: object
+        fields:
+          - name: kicker
+            label: Надзаголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: title
+            label: Заголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - { name: rating, label: Общий рейтинг, type: string }
+          - { name: count, label: Количество оценок, type: string }
+          - name: countLabel
+            label: Подпись к количеству (оценок)
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - { name: source, label: Источник (2GIS), type: string }
+          - name: button
+            label: Кнопка «Все отзывы»
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+
+      - name: cta
+        label: Нижний синий блок призыва
+        type: object
+        fields:
+          - name: kicker
+            label: Надзаголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: title
+            label: Заголовок
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - name: text
+            label: Описание
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: text }
+              - { name: kz, label: Казахский, type: text }
+          - name: bookButton
+            label: Кнопка записи
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: whatsappButton
+            label: Кнопка WhatsApp
+            type: object
+            fields:
+              - { name: ru, label: Русский, type: string }
+              - { name: kz, label: Казахский, type: string }
+          - name: items
+            label: Три мини-плашки справа
+            type: object
+            list: true
+            fields:
+              - name: icon
+                label: Иконка
+                type: select
+                options:
+                  values:
+                    - calendar
+                    - clock
+                    - pin
+                    - shield
+                    - moon
+                    - star
+              - name: text
+                label: Текст
+                type: object
+                fields:
+                  - { name: ru, label: Русский, type: string }
+                  - { name: kz, label: Казахский, type: string }
+
+  # --------------------------------- Контакты, соцсети, шапка и подвал
   - name: settings
-    label: Контакты, соцсети и тексты
+    label: Контакты, соцсети, шапка и подвал
     type: file
     path: src/content/settings.json
     fields:
@@ -219,7 +585,7 @@ content:
           - { name: photosCount, label: Фото, type: string }
           - { name: siteUrl, label: Адрес сайта, type: string }
       - name: texts
-        label: Тексты шапки, главного экрана и подвала
+        label: Тексты шапки и подвала
         type: object
         fields:
           - name: ru
@@ -236,56 +602,6 @@ content:
                   - { name: booking, label: Запись, type: string }
                   - { name: reviews, label: Отзывы, type: string }
                   - { name: contacts, label: Контакты, type: string }
-              - name: home
-                label: Главный экран и преимущества
-                type: object
-                fields:
-                  - { name: kicker, label: Надзаголовок Hero, type: string }
-                  - { name: title, label: Заголовок Hero, type: text }
-                  - { name: text, label: Текст Hero, type: text }
-                  - { name: orCall, label: Подпись «Или позвоните», type: string }
-                  - { name: stat1Value, label: Цифра преимущества, type: string }
-                  - { name: stat1Label, label: Подпись цифры, type: string }
-                  - { name: stat2Value, label: Рейтинг в Hero, type: string }
-                  - { name: stat2Label, label: Подпись рейтинга, type: string }
-                  - { name: stat3Value, label: Часы работы, type: string }
-                  - { name: stat3Label, label: Подпись часов, type: string }
-                  - { name: stripAddress, label: Адрес в строке Hero, type: string }
-                  - { name: stripNote, label: Третья строка Hero, type: string }
-                  - { name: collageAgeTitle, label: Плашка о возрасте — заголовок, type: string }
-                  - { name: collageAgeText, label: Плашка о возрасте — текст, type: string }
-                  - { name: aboutKicker, label: «О клинике» — надзаголовок, type: string }
-                  - { name: aboutTitle, label: «О клинике» — заголовок, type: text }
-                  - { name: aboutText1, label: «О клинике» — абзац 1, type: text }
-                  - { name: aboutText2, label: «О клинике» — абзац 2, type: text }
-                  - { name: aboutBullet1, label: Пункт 1, type: string }
-                  - { name: aboutBullet2, label: Пункт 2, type: string }
-                  - { name: aboutBullet3, label: Пункт 3, type: string }
-                  - { name: servicesKicker, label: Блок услуг — надзаголовок, type: string }
-                  - { name: servicesTitle, label: Блок услуг — заголовок, type: text }
-                  - { name: servicesText, label: Блок услуг — текст, type: text }
-                  - { name: doctorsKicker, label: Блок врачей — надзаголовок, type: string }
-                  - { name: doctorsTitle, label: Блок врачей — заголовок, type: text }
-                  - { name: doctorsText, label: Блок врачей — текст, type: text }
-                  - { name: whyKicker, label: Преимущества — надзаголовок, type: string }
-                  - { name: whyTitle, label: Преимущества — заголовок, type: text }
-                  - { name: why1Title, label: Причина 1 — заголовок, type: string }
-                  - { name: why1Text, label: Причина 1 — текст, type: text }
-                  - { name: why2Title, label: Причина 2 — заголовок, type: string }
-                  - { name: why2Text, label: Причина 2 — текст, type: text }
-                  - { name: why3Title, label: Причина 3 — заголовок, type: string }
-                  - { name: why3Text, label: Причина 3 — текст, type: text }
-                  - { name: why4Title, label: Причина 4 — заголовок, type: string }
-                  - { name: why4Text, label: Причина 4 — текст, type: text }
-                  - { name: reviewsKicker, label: Отзывы — надзаголовок, type: string }
-                  - { name: reviewsTitle, label: Отзывы — заголовок, type: text }
-                  - { name: ctaKicker, label: Блок записи — надзаголовок, type: string }
-                  - { name: ctaTitle, label: Блок записи — заголовок, type: text }
-                  - { name: ctaText, label: Блок записи — текст, type: text }
-                  - { name: ctaButton, label: Блок записи — кнопка, type: string }
-                  - { name: ctaList1, label: Список 1, type: string }
-                  - { name: ctaList2, label: Список 2, type: string }
-                  - { name: ctaList3, label: Список 3, type: string }
               - name: footer
                 label: Подвал
                 type: object
@@ -310,56 +626,6 @@ content:
                   - { name: booking, label: Запись, type: string }
                   - { name: reviews, label: Отзывы, type: string }
                   - { name: contacts, label: Контакты, type: string }
-              - name: home
-                label: Главный экран и преимущества
-                type: object
-                fields:
-                  - { name: kicker, label: Надзаголовок Hero, type: string }
-                  - { name: title, label: Заголовок Hero, type: text }
-                  - { name: text, label: Текст Hero, type: text }
-                  - { name: orCall, label: Подпись «Или позвоните», type: string }
-                  - { name: stat1Value, label: Цифра преимущества, type: string }
-                  - { name: stat1Label, label: Подпись цифры, type: string }
-                  - { name: stat2Value, label: Рейтинг в Hero, type: string }
-                  - { name: stat2Label, label: Подпись рейтинга, type: string }
-                  - { name: stat3Value, label: Часы работы, type: string }
-                  - { name: stat3Label, label: Подпись часов, type: string }
-                  - { name: stripAddress, label: Адрес в строке Hero, type: string }
-                  - { name: stripNote, label: Третья строка Hero, type: string }
-                  - { name: collageAgeTitle, label: Плашка о возрасте — заголовок, type: string }
-                  - { name: collageAgeText, label: Плашка о возрасте — текст, type: string }
-                  - { name: aboutKicker, label: «О клинике» — надзаголовок, type: string }
-                  - { name: aboutTitle, label: «О клинике» — заголовок, type: text }
-                  - { name: aboutText1, label: «О клинике» — абзац 1, type: text }
-                  - { name: aboutText2, label: «О клинике» — абзац 2, type: text }
-                  - { name: aboutBullet1, label: Пункт 1, type: string }
-                  - { name: aboutBullet2, label: Пункт 2, type: string }
-                  - { name: aboutBullet3, label: Пункт 3, type: string }
-                  - { name: servicesKicker, label: Блок услуг — надзаголовок, type: string }
-                  - { name: servicesTitle, label: Блок услуг — заголовок, type: text }
-                  - { name: servicesText, label: Блок услуг — текст, type: text }
-                  - { name: doctorsKicker, label: Блок врачей — надзаголовок, type: string }
-                  - { name: doctorsTitle, label: Блок врачей — заголовок, type: text }
-                  - { name: doctorsText, label: Блок врачей — текст, type: text }
-                  - { name: whyKicker, label: Преимущества — надзаголовок, type: string }
-                  - { name: whyTitle, label: Преимущества — заголовок, type: text }
-                  - { name: why1Title, label: Причина 1 — заголовок, type: string }
-                  - { name: why1Text, label: Причина 1 — текст, type: text }
-                  - { name: why2Title, label: Причина 2 — заголовок, type: string }
-                  - { name: why2Text, label: Причина 2 — текст, type: text }
-                  - { name: why3Title, label: Причина 3 — заголовок, type: string }
-                  - { name: why3Text, label: Причина 3 — текст, type: text }
-                  - { name: why4Title, label: Причина 4 — заголовок, type: string }
-                  - { name: why4Text, label: Причина 4 — текст, type: text }
-                  - { name: reviewsKicker, label: Отзывы — надзаголовок, type: string }
-                  - { name: reviewsTitle, label: Отзывы — заголовок, type: text }
-                  - { name: ctaKicker, label: Блок записи — надзаголовок, type: string }
-                  - { name: ctaTitle, label: Блок записи — заголовок, type: text }
-                  - { name: ctaText, label: Блок записи — текст, type: text }
-                  - { name: ctaButton, label: Блок записи — кнопка, type: string }
-                  - { name: ctaList1, label: Список 1, type: string }
-                  - { name: ctaList2, label: Список 2, type: string }
-                  - { name: ctaList3, label: Список 3, type: string }
               - name: footer
                 label: Подвал
                 type: object

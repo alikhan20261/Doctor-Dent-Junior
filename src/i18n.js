@@ -15,8 +15,8 @@ export function tr(value, lang) {
 
 /*
  * Подписи интерфейса (кнопки, заголовки форм, подсказки).
- * Тексты шапки, главного экрана и подвала редактируются в
- * src/content/settings.json → texts.ru / texts.kz.
+ * Тексты шапки и подвала редактируются в src/content/settings.json → texts.ru / texts.kz,
+ * тексты главной страницы — в src/content/home.json.
  */
 const LABELS = {
   ru: {
@@ -274,8 +274,8 @@ const LABELS = {
 const TEXTS = settings.texts ?? { ru: {}, kz: {} };
 
 export const UI = {
-  ru: { ...LABELS.ru, nav: TEXTS.ru?.nav ?? {}, home: TEXTS.ru?.home ?? {}, footer: TEXTS.ru?.footer ?? {} },
-  kz: { ...LABELS.kz, nav: TEXTS.kz?.nav ?? {}, home: TEXTS.kz?.home ?? {}, footer: TEXTS.kz?.footer ?? {} },
+  ru: { ...LABELS.ru, nav: TEXTS.ru?.nav ?? {}, footer: TEXTS.ru?.footer ?? {} },
+  kz: { ...LABELS.kz, nav: TEXTS.kz?.nav ?? {}, footer: TEXTS.kz?.footer ?? {} },
 };
 
 const LangContext = createContext({ lang: "ru", setLang: () => {}, t: UI.ru });

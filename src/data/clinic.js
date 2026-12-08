@@ -1,4 +1,5 @@
 import settings from "../content/settings.json";
+import homeData from "../content/home.json";
 import servicesData from "../content/services.json";
 import doctorsData from "../content/doctors.json";
 import branchesData from "../content/branches.json";
@@ -29,6 +30,9 @@ export const FACILITIES = MAIN_BRANCH.facilities ?? [];
 
 export const SERVICES = servicesData.filter(isShown).sort(byOrder);
 export const DOCTORS = doctorsData.filter(isShown).sort(byOrder);
+
+/* Тексты и картинки главной страницы. */
+export const HOME = homeData;
 
 export const PROMOTIONS = (promotionsData.promotions ?? []).filter((item) => item.enabled !== false);
 export const REVIEWS = promotionsData.reviews ?? [];
